@@ -1,0 +1,12 @@
+weights:
+  news: 0.45
+  momentum: 0.35
+  valuation: 0.20
+
+momentum:
+  lookback_days: 5
+
+valuation:
+  pe_threshold: 18
+  fcf_yield_min: 3.0
+  debt_to_equity_max: 1.5

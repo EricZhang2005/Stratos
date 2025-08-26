@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>Webull Engine</title>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">Gnii-style</div>
+      <nav>
+        <button class="navbtn active" data-tab="dashboard">Dashboard</button>
+        <button class="navbtn" data-tab="news">News & Sentiment</button>
+        <button class="navbtn" data-tab="valuation">Valuation</button>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="topbar">
+        <div class="title">Dashboard</div>
+        <div class="controls">
+          <label>Industry</label>
+          <select id="industry"></select>
+        </div>
+      </header>
+
+      <section id="tab-dashboard" class="tab active">
+        <div class="grid">
+          <div class="card span-2">
+            <h3>Performance</h3>
+            <canvas id="equityChart"></canvas>
+          </div>
+          <div class="card">
+            <h3>Top Industries</h3>
+            <div id="industryScores"></div>
+          </div>
+          <div class="card">
+            <h3>Allocation Overview</h3>
+            <div id="alloc"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-news" class="tab">
+        <div class="card">
+          <h3>Latest Headlines</h3>
+          <ul id="newsList" class="news"></ul>
+        </div>
+      </section>
+
+      <section id="tab-valuation" class="tab">
+        <div class="card">
+          <h3>Valuation Snapshot</h3>
+          <div class="row">
+            <input id="valSymbol" placeholder="Symbol (e.g., NVDA)"/>
+            <button id="valFetch">Fetch</button>
+          </div>
+          <div id="valuation"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

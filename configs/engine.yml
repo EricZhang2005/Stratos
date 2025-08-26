@@ -1,0 +1,17 @@
+session:
+  market_open: "09:30"
+  market_close: "16:00"
+  orb_minutes: 30
+
+risk:
+  max_daily_loss_bps: 150
+  per_trade_risk_bps: 25
+  max_concurrent_positions: 5
+  pdt_equity_threshold: 25000
+  daily_max_daytrades: 3
+
+universe:
+  default_industry: robotics
+
+storage:
+  reports_dir: "_reports"

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+# Data & reports
+_data/
+_news/
+_fundamentals/
+_reports/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

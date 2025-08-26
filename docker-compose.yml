@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  stratos:
+    build: 
+      context: .
+      # If your Dockerfile is lowercase "dockerfile", keep this line;
+      # otherwise delete the "dockerfile:" line.
+      dockerfile: dockerfile
+    container_name: stratos
+    environment:
+      - TZ=America/New_York
+      # If you plan to run LIVE later, set these via env or a secret manager
+      - WEBULL_APP_KEY=
+      - WEBULL_APP_SECRET=
+      - WEBULL_ACCOUNT_ID=
+      - ENGINE_MODE=SIM
+      - NEWS_RSS_SOURCES=https://finance.yahoo.com/rss/topstories,https://www.nasdaq.com/feed/rssoutbound
+      - NEWS_LOOKBACK_MIN=480
+      - PYTHONPATH=/app
+    ports:
+      - "8000:8000"
+    # Dev mode: mount local code & enable autoreload
+    volumes:
+      - ./:/app
+    command: >
+      uvicorn app.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload

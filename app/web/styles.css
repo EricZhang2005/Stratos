@@ -1,0 +1,29 @@
+:root{ --bg:#0b0d12; --panel:#141821; --accent:#f7c948; --muted:#9aa5b1; --positive:#2ecc71; --negative:#e74c3c }
+*{box-sizing:border-box}
+body{font-family: Inter, system-ui, Arial; margin:0; background:var(--bg); color:#e6e9ef}
+.shell{display:grid; grid-template-columns:240px 1fr; min-height:100vh}
+.sidebar{background:#0f121a; padding:1rem}
+.brand{font-weight:800; color:var(--accent); margin-bottom:1rem}
+.navbtn{display:block; width:100%; text-align:left; background:transparent; color:#e6e9ef; border:0; padding:.6rem .8rem; border-radius:10px; cursor:pointer}
+.navbtn.active,.navbtn:hover{background:var(--panel)}
+.content{padding:1rem 2rem}
+.topbar{display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem}
+.title{font-size:1.25rem; font-weight:700}
+.controls select{padding:.5rem; border-radius:8px; background:#0f121a; color:#e6e9ef; border:1px solid #202636}
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem}
+.grid.small{grid-template-columns:repeat(5, minmax(140px,1fr))}
+.card{background:var(--panel); border-radius:16px; padding:1rem; box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.card.span-2{grid-column:span 2}
+.pill{background:#0f121a; padding:.5rem .8rem; border-radius:999px; margin:.25rem 0}
+.news{list-style:none; padding:0; margin:0}
+.news li{padding:.4rem 0; border-bottom:1px solid #1f2633}
+.news li a{color:#e6e9ef; text-decoration:none}
+.news .pos{color:var(--positive); font-weight:700; margin-right:.5rem}
+.news .neg{color:var(--negative); font-weight:700; margin-right:.5rem}
+.metric{background:#0f121a; padding:.8rem; border-radius:12px}
+.metric span{display:block; color:var(--muted); font-size:.8rem}
+.metric b{font-size:1.1rem}
+.flag.good b{color:var(--positive)}
+.flag.bad b{color:var(--negative)}
+.tab{display:none}
+.tab.active{display:block}

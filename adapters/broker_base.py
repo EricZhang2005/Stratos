@@ -1,0 +1,19 @@
+from __future__ import annotations
+from abc import ABC, abstractmethod
+from typing import Optional, Dict, Any
+
+class BrokerBase(ABC):
+    @abstractmethod
+    async def connect(self) -> None: ...
+    @abstractmethod
+    async def get_positions(self) -> dict: ...
+    @abstractmethod
+    async def get_cash(self) -> float: ...
+    @abstractmethod
+    async def place_order(self, symbol: str, side: str, qty: int,
+                          order_type: str = "MKT", price: Optional[float] = None,
+                          tif: str = "DAY", client_tags: Optional[Dict[str, Any]] = None) -> str: ...
+    @abstractmethod
+    async def place_oco(self, parent_order_id: str, legs: list[dict]) -> str: ...
+    @abstractmethod
+    async def cancel_order(self, order_id: str) -> None: ...

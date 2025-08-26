@@ -1,0 +1,20 @@
+robotics:
+  - BOTZ
+  - ROBO
+  - ISRG
+  - NVDA
+  - IRBT
+
+pharma:
+  - IBB
+  - XBI
+  - LLY
+  - PFE
+  - REGN
+
+energy:
+  - XLE
+  - XOP
+  - CVX
+  - XOM
+  - HAL

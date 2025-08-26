@@ -1,0 +1,25 @@
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webull-engine"
+version = "0.1.0"
+description = "Day-trading engine with Webull adapter, backtester, risk controls, and FastAPI control panel."
+authors = [{name="Your Name"}]
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.2",
+  "numpy>=1.26",
+  "pydantic>=2.6",
+  "fastapi>=0.111",
+  "uvicorn>=0.30",
+  "httpx>=0.27",
+  "websockets>=12.0",
+  "pyyaml>=6.0",
+  "matplotlib>=3.9",
+  "scikit-learn>=1.5",
+  "vaderSentiment>=3.3.2",
+  "feedparser>=6.0.11"
+]
