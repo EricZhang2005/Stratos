@@ -1,29 +1,139 @@
-:root{ --bg:#0b0d12; --panel:#141821; --accent:#f7c948; --muted:#9aa5b1; --positive:#2ecc71; --negative:#e74c3c }
+:root{ --bg:#0a0f1a; --panel:#0f1422; --panel-plain:#12182a; --accent:#7dd3fc; --accent-2:#34d399; --muted:#9aa5b1; --positive:#10b981; --negative:#f43f5e }
 *{box-sizing:border-box}
 body{font-family: Inter, system-ui, Arial; margin:0; background:var(--bg); color:#e6e9ef}
 .shell{display:grid; grid-template-columns:240px 1fr; min-height:100vh}
-.sidebar{background:#0f121a; padding:1rem}
-.brand{font-weight:800; color:var(--accent); margin-bottom:1rem}
+.sidebar{background:#0b1220; padding:1rem}
+.brand{font-weight:800; color:var(--accent); margin-bottom:1rem; letter-spacing:.5px}
 .navbtn{display:block; width:100%; text-align:left; background:transparent; color:#e6e9ef; border:0; padding:.6rem .8rem; border-radius:10px; cursor:pointer}
 .navbtn.active,.navbtn:hover{background:var(--panel)}
-.content{padding:1rem 2rem}
+.content{padding:1rem 2rem; max-width: 1600px; margin: 0 auto}
 .topbar{display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem}
 .title{font-size:1.25rem; font-weight:700}
-.controls select{padding:.5rem; border-radius:8px; background:#0f121a; color:#e6e9ef; border:1px solid #202636}
+.controls select{padding:.5rem; border-radius:10px; background:#0b1220; color:#e6e9ef; border:1px solid #1c2740}
 .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem}
+.grid.thirds{grid-template-columns:repeat(3,1fr)}
+.grid.tight{gap:.75rem}
 .grid.small{grid-template-columns:repeat(5, minmax(140px,1fr))}
-.card{background:var(--panel); border-radius:16px; padding:1rem; box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.card{background:linear-gradient(180deg, rgba(18,24,42,.9), rgba(12,18,30,.9)); border:1px solid #1c2740; border-radius:16px; padding:1.5rem; box-shadow:0 10px 30px rgba(0,0,0,.35); display:flex; flex-direction:column; justify-content:space-between}
 .card.span-2{grid-column:span 2}
-.pill{background:#0f121a; padding:.5rem .8rem; border-radius:999px; margin:.25rem 0}
+.pill{background:#0b1220; padding:.5rem .8rem; border-radius:999px; margin:.25rem 0}
 .news{list-style:none; padding:0; margin:0}
 .news li{padding:.4rem 0; border-bottom:1px solid #1f2633}
 .news li a{color:#e6e9ef; text-decoration:none}
 .news .pos{color:var(--positive); font-weight:700; margin-right:.5rem}
 .news .neg{color:var(--negative); font-weight:700; margin-right:.5rem}
-.metric{background:#0f121a; padding:.8rem; border-radius:12px}
+
+/* News sentiment cards height adjustment */
+#tab-news .card {
+    height: 500px; /* Adjust this value to your desired height */
+    overflow-y: auto; /* Allow scrolling if content exceeds height */
+}
+
+/* Specific height for the news list card */
+#tab-news .card span-2 {
+    height: 500px;
+}
+
+/* Specific height for the sentiment chart card */
+#tab-news .card:not(.span-2) {
+    height: 500px;
+}
+.metric{background:#0b1220; padding:.8rem; border-radius:12px}
 .metric span{display:block; color:var(--muted); font-size:.8rem}
 .metric b{font-size:1.1rem}
 .flag.good b{color:var(--positive)}
 .flag.bad b{color:var(--negative)}
 .tab{display:none}
 .tab.active{display:block}
+
+/* KPI tiles */
+.kpis{display:grid; grid-template-columns:repeat(3, minmax(160px,1fr)); gap:1rem; margin-bottom:1rem}
+.kpi{background:linear-gradient(180deg, rgba(13,23,41,1), rgba(10,16,28,1)); border:1px solid #1c2740; border-radius:14px; padding:1rem}
+.kpi span{display:block; color:var(--muted); font-size:.8rem}
+.kpi b{font-size:1.4rem}
+.kpi.accent b{color:var(--accent)}
+.kpi.good b{color:var(--positive)}
+.kpi.bad b{color:var(--negative)}
+
+/* Dashboard layout */
+.grid.dashboard-layout {
+  grid-template-columns: 3fr 5fr 5fr;
+  grid-template-rows: auto auto;
+  gap: 1.5rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.grid.dashboard-layout .card.span-2 {
+  grid-column: span 3.5;
+}
+
+/* Ensure top row cards have equal heights */
+.grid.dashboard-layout > .card:first-child,
+.grid.dashboard-layout > .card:nth-child(2) {
+  height: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Allocation Overview - larger card */
+.card.allocation-large {
+  grid-column: span 2;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card.allocation-large canvas {
+  height: 600px !important;
+}
+
+/* Analytics group - 2x2 grid to the right */
+.analytics-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1rem;
+  grid-row: 2;
+  grid-column: span 2;
+  align-items: stretch;
+}
+
+.analytics-group .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.analytics-group .card canvas {
+  height: 160px !important;
+  margin: 0 auto;
+}
+
+.analytics-group .placeholder-content {
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Ensure charts fill their card containers */
+.card canvas{ width:100% !important; height:240px !important; display:block; margin:0 auto }
+#equityChart{ height:470px !important }
+#industryBar{ height:470px !important }
+
+/* Center card titles */
+.card h3 {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Center KPI tiles */
+.kpis {
+  justify-content: center;
+  max-width: 800px;
+  margin: 0 auto 1.5rem auto;
+}

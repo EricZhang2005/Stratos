@@ -18,3 +18,19 @@ energy:
   - CVX
   - XOM
   - HAL
+
+biotech:
+  - XBI
+  - IBB
+  - REGN
+
+oil_gas_majors:
+  - XOM
+  - CVX
+
+etfs_mixed:
+  - BOTZ
+  - ROBO
+  - XLE
+  - XBI
+  - XOP

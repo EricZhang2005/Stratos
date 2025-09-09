@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Dict
 import csv
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 @dataclass
@@ -24,11 +24,17 @@ class SentimentEngine:
         out: List[Headline] = []
         p = Path("_news")/f"{symbol}.csv"
         if not p.exists(): return out
-        now = datetime.utcnow()
+        now = datetime.now(timezone.utc)
         with p.open() as f:
             r = csv.DictReader(f)
             for row in r:
-                try: ts = datetime.fromisoformat(row['timestamp'])
+                try:
+                    ts_raw = row.get('timestamp','')
+                    if ts_raw.endswith('Z'):
+                        ts_raw = ts_raw.replace('Z', '+00:00')
+                    ts = datetime.fromisoformat(ts_raw)
+                    if ts.tzinfo is None:
+                        ts = ts.replace(tzinfo=timezone.utc)
                 except Exception: continue
                 if now - ts > self.lookback: continue
                 title = row['title']

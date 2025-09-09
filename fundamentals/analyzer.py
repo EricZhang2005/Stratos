@@ -1,6 +1,10 @@
 from __future__ import annotations
 from typing import Dict
 from adapters.webull_fundamentals import WebullFundamentals
+try:
+    import yfinance as yf  # type: ignore
+except Exception:
+    yf = None
 import yaml
 from pathlib import Path
 
@@ -23,7 +27,22 @@ class ValuationAnalyzer:
         self.f = WebullFundamentals()
 
     def snapshot(self, symbol: str) -> Dict:
-        s = self.f.snapshot(symbol)
+        # Try live via yfinance, fallback to CSV adapter
+        live = {}
+        if yf is not None:
+            try:
+                t = yf.Ticker(symbol)
+                info = t.fast_info or {}
+                # yfinance fast_info may not include valuation ratios; try .info as fallback
+                meta = getattr(t, 'info', {}) or {}
+                pe = meta.get('trailingPE') or meta.get('forwardPE')
+                ev_ebitda = meta.get('enterpriseToEbitda')
+                fcf_yield = None
+                dte = meta.get('debtToEquity')
+                live = {"pe": pe, "ev_ebitda": ev_ebitda, "fcf_yield": fcf_yield, "debt_to_equity": dte}
+            except Exception:
+                live = {}
+        s = {**self.f.snapshot(symbol), **{k:v for k,v in live.items() if v is not None}}
         pe_t = self.thresholds.get('pe_threshold', 18)
         fcf_min = self.thresholds.get('fcf_yield_min', 3.0)
         dte_max = self.thresholds.get('debt_to_equity_max', 1.5)
